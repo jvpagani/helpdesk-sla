@@ -60,6 +60,22 @@ pt-BR:
         sign_in: Já tenho conta
   customer:
     tickets:
+      index:
+        title: Meus tickets
+        new_ticket: Abrir ticket
+        tabs:
+          label: Filtrar tickets
+          active: Ativos
+          resolved: Resolvidos
+        empty:
+          active:
+            title: Nenhum ticket ativo
+            message: Precisa de ajuda? Abra um ticket e a equipe responde por aqui.
+          resolved:
+            title: Nenhum ticket resolvido
+            message: Os tickets resolvidos aparecem aqui.
+      ticket:
+        time_ago: "há %{time}"
       show:
         back: "← Meus tickets"
         conversation: Conversa

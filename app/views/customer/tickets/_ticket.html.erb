@@ -1,0 +1,11 @@
+<li class="border-b border-line last:border-b-0">
+  <%= link_to customer_ticket_path(ticket), class: "flex flex-col gap-2 px-1 py-3 hover:bg-status-open-bg/40 sm:flex-row sm:items-center sm:gap-4" do %>
+    <span class="min-w-0 flex-1 font-semibold break-words"><%= ticket.title %></span>
+    <span class="flex flex-wrap items-center gap-2">
+      <%= render StatusBadgeComponent.new(status: ticket.status) %>
+      <%= render PriorityIndicatorComponent.new(priority: ticket.priority) %>
+      <%= render SlaBadgeComponent.new(ticket: ticket) %>
+      <time datetime="<%= ticket.updated_at.iso8601 %>" class="text-xs text-mut whitespace-nowrap"><%= t(".time_ago", time: time_ago_in_words(ticket.updated_at)) %></time>
+    </span>
+  <% end %>
+</li>

@@ -2,8 +2,12 @@ module VisibleTicket
   extend ActiveSupport::Concern
 
   private
+    def visible_tickets
+      Ticket.visible_to(current_user)
+    end
+
     def set_ticket
-      @ticket = Ticket.visible_to(current_user).find(params[:ticket_id] || params[:id])
+      @ticket = visible_tickets.find(params[:ticket_id] || params[:id])
     end
 
     def set_conversation

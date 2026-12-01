@@ -4,6 +4,8 @@ class Customer::TicketsController < Customer::BaseController
   before_action :set_ticket, :set_conversation, only: :show
 
   def index
+    @tab = current_tab
+    @tickets = (@tab == "resolved" ? visible_tickets.resolved : visible_tickets.active).order(:sla_due_at)
   end
 
   def show
@@ -24,6 +26,10 @@ class Customer::TicketsController < Customer::BaseController
   end
 
   private
+    def current_tab
+      params[:tab] == "resolved" ? "resolved" : "active"
+    end
+
     def ticket_params
       params.expect(ticket: %i[title description priority])
     end
