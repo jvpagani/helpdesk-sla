@@ -5,7 +5,8 @@ class Agent::TicketsController < Agent::BaseController
 
   def index
     @filters = params.permit(:status, :priority, :breached)
-    @columns = TicketQueue.new(visible_tickets, **@filters.to_h.symbolize_keys).columns
+    @mine = params[:agent] == "me"
+    @columns = TicketQueue.new(visible_tickets, **@filters.to_h.symbolize_keys, agent: (current_user if @mine)).columns
   end
 
   def show; end

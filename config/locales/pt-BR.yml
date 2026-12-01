@@ -43,6 +43,7 @@ pt-BR:
     navbar:
       brand: Helpdesk
       queue: Fila
+      mine: Meus atendimentos
       my_tickets: Meus tickets
       sign_out: Sair
       menu: Menu do usuário
@@ -114,6 +115,7 @@ pt-BR:
     tickets:
       index:
         title: Fila
+        mine: Meus atendimentos
         filters:
           status: Status
           all_statuses: Todos
@@ -139,3 +141,9 @@ pt-BR:
       update:
         notice: "Status alterado para %{status}."
         alert: "O status não pode mudar de %{from} para %{to}."
+  users:
+    roles:
+      agent: Agent
+      customer: Customer
+  demo_accounts:
+    title: Entrar com uma conta demo

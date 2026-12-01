@@ -1,10 +1,11 @@
 <nav class="border-b border-line">
-  <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
+  <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:gap-4">
     <%= link_to t(".brand"), root_path, class: "font-display font-bold" %>
     <% if current_user.agent? %>
-      <%= link_to t(".queue"), agent_tickets_path, class: "text-sm font-semibold hover:text-link" %>
+      <%= link_to t(".queue"), agent_tickets_path, class: "text-sm font-semibold whitespace-nowrap hover:text-link" %>
+      <%= link_to t(".mine"), agent_tickets_path(agent: "me"), class: "text-sm font-semibold whitespace-nowrap hover:text-link" %>
     <% else %>
-      <%= link_to t(".my_tickets"), customer_tickets_path, class: "text-sm font-semibold hover:text-link" %>
+      <%= link_to t(".my_tickets"), customer_tickets_path, class: "text-sm font-semibold whitespace-nowrap hover:text-link" %>
     <% end %>
     <details data-controller="dropdown" data-action="keydown.esc@window->dropdown#close click@window->dropdown#closeOutside" class="relative ml-auto text-sm">
       <summary aria-label="<%= t(".menu") %>" class="flex cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1 hover:bg-status-open-bg [&::-webkit-details-marker]:hidden">

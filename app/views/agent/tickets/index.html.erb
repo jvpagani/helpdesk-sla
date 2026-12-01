@@ -1,11 +1,12 @@
-<% content_for :title, t(".title") %>
+<% content_for :title, t(@mine ? ".mine" : ".title") %>
 <% turbo_exempts_page_from_cache %>
 
 <div class="mx-auto max-w-7xl">
-  <h1 class="font-bold text-4xl"><%= t(".title") %></h1>
+  <h1 class="font-bold text-4xl"><%= t(@mine ? ".mine" : ".title") %></h1>
 
   <%= form_with url: agent_tickets_path, method: :get, data: { controller: "auto-submit", action: "change->auto-submit#submit input->auto-submit#debounce" },
         class: "mt-4 flex flex-wrap items-end gap-3 text-sm" do |f| %>
+    <%= hidden_field_tag :agent, "me", id: nil if @mine %>
     <div class="grid gap-1">
       <%= f.label :status, t(".filters.status"), class: "text-[13px] font-semibold" %>
       <%= f.select :status, Ticket.statuses.keys.map { [ t("tickets.statuses.#{it}"), it ] },

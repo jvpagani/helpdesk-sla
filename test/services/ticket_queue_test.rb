@@ -62,4 +62,10 @@ class TicketQueueTest < ActiveSupport::TestCase
     assert_equal 10, resolved.size
     assert_equal "Resolvido 0", resolved.first.title
   end
+
+  test "filters by the responsible agent" do
+    columns = TicketQueue.new(@tickets, agent: users(:agent)).columns
+
+    assert_equal [ @on_track, @resolved ].sort_by(&:id), columns.values.flat_map(&:to_a).sort_by(&:id)
+  end
 end
