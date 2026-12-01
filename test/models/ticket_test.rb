@@ -70,4 +70,9 @@ class TicketTest < ActiveSupport::TestCase
     assert_not_includes Ticket.sla_breached, tickets(:on_track)
     assert_not_includes Ticket.sla_breached, tickets(:resolved_late)
   end
+
+  test "computes the sla due time of a priority from a given time" do
+    assert_equal @opened_at + 4.hours, Ticket.sla_due_at_for("urgent", from: @opened_at)
+    assert_equal @opened_at + 72.hours, Ticket.sla_due_at_for(:low, from: @opened_at)
+  end
 end

@@ -8,17 +8,18 @@
     <%= f.input :title, input_html: { autofocus: true } %>
     <%= f.input :description, as: :text, input_html: { rows: 5 } %>
 
-    <fieldset class="mb-3 grid gap-1 ticket_priority">
+    <fieldset data-controller="sla-preview" class="mb-3 grid gap-1 ticket_priority">
       <legend class="mb-1 text-[13px] font-semibold"><%= Ticket.human_attribute_name(:priority) %></legend>
       <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <%= f.collection_radio_buttons :priority, Ticket.priorities.keys, :itself, ->(priority) { t("tickets.priorities.#{priority}") }, boolean_style: :inline do |b| %>
           <%= b.label class: "flex cursor-pointer flex-col rounded-md border border-line px-3 py-2 has-checked:border-ink has-checked:bg-status-open-bg has-focus-visible:outline-2 has-focus-visible:outline-link" do %>
-            <%= b.radio_button class: "sr-only" %>
+            <%= b.radio_button class: "sr-only", data: { action: "change->sla-preview#show", sla_preview_text_param: t(".sla_preview", time: l(Ticket.sla_due_at_for(b.value), format: :short)) } %>
             <span class="text-sm font-semibold"><%= b.text %></span>
             <span class="text-xs text-mut"><%= t(".sla_hours", hours: Ticket::SLA_HOURS.fetch(b.value.to_sym)) %></span>
           <% end %>
         <% end %>
       </div>
+      <p data-sla-preview-target="output" class="text-[13px] text-mut"><%= t(".sla_preview", time: l(Ticket.sla_due_at_for(@ticket.priority || :medium), format: :short)) %></p>
       <%= f.full_error :priority, class: "text-[13px] text-alarm" %>
     </fieldset>
 

@@ -28,6 +28,10 @@ class Ticket < ApplicationRecord
   before_create :set_sla_due_at
   before_save :track_resolved_at, if: :status_changed?
 
+  def self.sla_due_at_for(priority, from: Time.current)
+    from + SLA_HOURS.fetch(priority.to_sym).hours
+  end
+
   # Resolvido: compara a data em que resolveu com o prazo, e a hora atual deixa de importar.
   # Ativo: depois do prazo estoura; nos últimos 25% da janela (25% incluído) fica em risco.
   def sla_state
@@ -94,6 +98,6 @@ class Ticket < ApplicationRecord
     # vindo de fora, para o seed conseguir criar tickets que já nascem estourados.
     def set_sla_due_at
       self.created_at ||= Time.current
-      self.sla_due_at = created_at + sla_window
+      self.sla_due_at = self.class.sla_due_at_for(priority, from: created_at)
     end
 end

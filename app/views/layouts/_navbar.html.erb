@@ -6,10 +6,14 @@
     <% else %>
       <%= link_to t(".my_tickets"), customer_tickets_path, class: "text-sm font-semibold hover:text-link" %>
     <% end %>
-    <div class="ml-auto flex items-center gap-2 text-sm">
-      <%= render AvatarComponent.new(user: current_user) %>
-      <span class="hidden sm:inline"><%= current_user.name %></span>
-      <%= button_to t(".sign_out"), destroy_user_session_path, method: :delete, class: "rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink hover:bg-status-open-bg cursor-pointer" %>
-    </div>
+    <details data-controller="dropdown" data-action="keydown.esc@window->dropdown#close click@window->dropdown#closeOutside" class="relative ml-auto text-sm">
+      <summary aria-label="<%= t(".menu") %>" class="flex cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1 hover:bg-status-open-bg [&::-webkit-details-marker]:hidden">
+        <%= render AvatarComponent.new(user: current_user) %>
+        <span class="hidden sm:inline"><%= current_user.name %></span>
+      </summary>
+      <div class="absolute right-0 z-40 mt-2 w-48 rounded-md border border-line bg-white p-1 shadow-md">
+        <%= button_to t(".sign_out"), destroy_user_session_path, method: :delete, class: "w-full rounded px-3 py-2 text-left text-sm font-medium text-ink hover:bg-status-open-bg cursor-pointer" %>
+      </div>
+    </details>
   </div>
 </nav>
