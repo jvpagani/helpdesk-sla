@@ -102,7 +102,7 @@ subjects.each_with_index do |(title, description), index|
     end
 
   ticket = Ticket.create!(title:, description:, priority:, customer:, created_at:)
-  ticket.update_columns(status: status.to_s, agent_id: agent&.id)
+  ticket.update_columns(agent_id: agent&.id)
 
   conversation = [ [ customer, customer_lines[index % customer_lines.size] ] ]
   conversation << [ agent, agent_lines[index % agent_lines.size] ] if agent
@@ -118,5 +118,5 @@ subjects.each_with_index do |(title, description), index|
     ticket.comments.create!(author:, body:, created_at: created_at + step * (position + 1))
   end
 
-  ticket.update_columns(resolved_at: (last_at if status == :resolved), updated_at: last_at)
+  ticket.update_columns(status: status.to_s, resolved_at: (last_at if status == :resolved), updated_at: last_at)
 end
