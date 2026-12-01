@@ -18,4 +18,11 @@ class ToastComponentTest < ViewComponent::TestCase
 
     assert_selector "p[data-kind=alert]", text: "Algo deu errado."
   end
+
+  test "a toast without delay stays on screen" do
+    render_inline ToastComponent.new(message: "Fixo", delay: nil)
+
+    assert_selector "p", text: "Fixo"
+    assert_no_selector "[data-controller=toast]"
+  end
 end
