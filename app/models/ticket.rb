@@ -1,0 +1,42 @@
+class Ticket < ApplicationRecord
+  SLA_HOURS = { urgent: 4, high: 8, medium: 24, low: 72 }.freeze
+
+  belongs_to :customer, class_name: "User"
+  belongs_to :agent, class_name: "User", optional: true
+
+  enum :status, { open: "open", in_progress: "in_progress", waiting_customer: "waiting_customer", resolved: "resolved" }, default: :open, validate: true
+  enum :priority, { urgent: "urgent", high: "high", medium: "medium", low: "low" }, validate: true
+
+  validates :title, :description, presence: true
+
+  scope :active, -> { where.not(status: :resolved) }
+  scope :sla_breached, -> { active.where(sla_due_at: ...Time.current) }
+
+  before_create :set_sla_due_at
+
+  # Resolvido: compara a data em que resolveu com o prazo, e a hora atual deixa de importar.
+  # Ativo: depois do prazo estoura; nos últimos 25% da janela (25% incluído) fica em risco.
+  def sla_state
+    if resolved_at
+      resolved_at <= sla_due_at ? :met : :missed
+    elsif Time.current > sla_due_at
+      :breached
+    elsif sla_due_at - Time.current <= sla_window * 0.25
+      :at_risk
+    else
+      :on_track
+    end
+  end
+
+  private
+    def sla_window
+      SLA_HOURS.fetch(priority.to_sym).hours
+    end
+
+    # O created_at ainda é nil no before_create. O `||=` respeita um created_at
+    # vindo de fora, para o seed conseguir criar tickets que já nascem estourados.
+    def set_sla_due_at
+      self.created_at ||= Time.current
+      self.sla_due_at = created_at + sla_window
+    end
+end

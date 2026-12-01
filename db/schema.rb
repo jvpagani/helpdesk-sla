@@ -10,9 +10,25 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_135619) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_160000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "tickets", force: :cascade do |t|
+    t.string "title", null: false
+    t.text "description", null: false
+    t.string "status", default: "open", null: false
+    t.string "priority", null: false
+    t.datetime "sla_due_at", null: false
+    t.datetime "resolved_at"
+    t.bigint "customer_id", null: false
+    t.bigint "agent_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["agent_id"], name: "index_tickets_on_agent_id"
+    t.index ["customer_id"], name: "index_tickets_on_customer_id"
+    t.index ["sla_due_at"], name: "index_tickets_on_sla_due_at"
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "name", null: false
@@ -27,4 +43,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_135619) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "tickets", "users", column: "agent_id"
+  add_foreign_key "tickets", "users", column: "customer_id"
 end
