@@ -1,0 +1,11 @@
+first_from_customer:
+  ticket: breached
+  author: customer
+  body: Já tentei sair e entrar de novo no app e não resolveu.
+  created_at: <%= 50.minutes.ago %>
+
+reply_from_agent:
+  ticket: breached
+  author: agent
+  body: Obrigado pelo aviso. Pode me dizer a versão do app?
+  created_at: <%= 10.minutes.ago %>

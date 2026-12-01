@@ -1,0 +1,11 @@
+<article id="<%= dom_id(comment) %>" class="flex gap-3">
+  <%= render AvatarComponent.new(user: comment.author) %>
+  <div class="min-w-0 flex-1">
+    <p class="text-sm">
+      <span class="font-semibold"><%= comment.author.name %></span>
+      <% if comment.author.agent? %><span class="text-xs text-mut"><%= t(".agent") %></span><% end %>
+      <time datetime="<%= comment.created_at.iso8601 %>" class="text-xs text-mut"><%= t(".time_ago", time: time_ago_in_words(comment.created_at)) %></time>
+    </p>
+    <div class="mt-1 text-sm break-words"><%= simple_format(comment.body) %></div>
+  </div>
+</article>

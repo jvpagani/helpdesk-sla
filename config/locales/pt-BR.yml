@@ -11,6 +11,8 @@ pt-BR:
         password: Senha
         password_confirmation: Confirmação da senha
         role: Perfil
+      comment:
+        body: Comentário
   tickets:
     statuses:
       open: Aberto
@@ -52,3 +54,18 @@ pt-BR:
         submit: Criar conta
         customer_only: Toda conta nova é de customer.
         sign_in: Já tenho conta
+  customer:
+    tickets:
+      show:
+        back: "← Meus tickets"
+        conversation: Conversa
+  comments:
+    comment:
+      agent: "· Atendente"
+      time_ago: "· há %{time}"
+    form:
+      label: Responder
+      submit: Enviar comentário
+    create:
+      notice: Comentário enviado.
+      alert: Escreva um comentário antes de enviar.
