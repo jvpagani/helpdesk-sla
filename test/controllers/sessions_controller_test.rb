@@ -9,7 +9,7 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     post user_session_path, params: { user: { email: @customer.email, password: "wrong" } }
 
     assert_response :unprocessable_content
-    assert_select "#alert", text: "E-mail ou senha inválidos."
+    assert_select "#toasts", text: "E-mail ou senha inválidos."
 
     get root_path
     assert_redirected_to new_user_session_path
