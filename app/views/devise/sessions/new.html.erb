@@ -9,4 +9,8 @@
     <%= link_to t(".sign_up"), new_registration_path(resource_name), class: "text-sm font-medium text-link underline-offset-4 hover:underline" %>
     <%= link_to t(".forgot_password"), new_password_path(resource_name), class: "text-sm font-medium text-link underline-offset-4 hover:underline" %>
   </div>
+
+  <% if Rails.configuration.x.demo_accounts %>
+    <%= render DemoAccountsComponent.new(users: User.demo) %>
+  <% end %>
 <% end %>

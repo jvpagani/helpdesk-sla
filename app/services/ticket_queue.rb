@@ -1,8 +1,9 @@
 class TicketQueue
   RESOLVED_LIMIT = 10
 
-  def initialize(tickets, status: nil, priority: nil, breached: nil)
+  def initialize(tickets, status: nil, priority: nil, breached: nil, agent: nil)
     @tickets = tickets
+    @agent = agent
     @status = status
     @priority = priority
     @breached = breached
@@ -22,6 +23,7 @@ class TicketQueue
       tickets = @tickets.includes(:customer, :agent)
       tickets = tickets.where(priority: @priority) if Ticket.priorities.key?(@priority)
       tickets = tickets.sla_breached if @breached == "1"
+      tickets = tickets.where(agent: @agent) if @agent
       tickets
     end
 
