@@ -1,0 +1,35 @@
+<aside id="ticket_sidebar" class="grid content-start gap-4 rounded-lg border border-line p-4 text-sm">
+  <div>
+    <p class="text-xs font-semibold text-mut"><%= t(".customer") %></p>
+    <p class="mt-1 flex items-center gap-2">
+      <%= render AvatarComponent.new(user: ticket.customer) %>
+      <span class="min-w-0 break-words"><%= ticket.customer.name %></span>
+    </p>
+  </div>
+
+  <div>
+    <p class="text-xs font-semibold text-mut"><%= t(".agent") %></p>
+    <% if ticket.agent %>
+      <p class="mt-1 flex items-center gap-2">
+        <%= render AvatarComponent.new(user: ticket.agent) %>
+        <span class="min-w-0 break-words"><%= ticket.agent.name %></span>
+      </p>
+    <% else %>
+      <p class="mt-1 text-mut"><%= t(".unassigned") %></p>
+      <%= button_to t(".assign"), agent_ticket_assignment_path(ticket), class: "mt-2 w-full min-h-10 rounded-md bg-ink px-3.5 py-2 text-sm font-semibold text-white hover:opacity-90 cursor-pointer" %>
+    <% end %>
+  </div>
+
+  <div>
+    <p class="text-xs font-semibold text-mut"><%= t(".sla_due") %></p>
+    <p class="mt-1"><%= l(ticket.sla_due_at, format: :short) %></p>
+  </div>
+
+  <% unless ticket.open? %>
+    <%= form_with url: agent_ticket_status_path(ticket), method: :patch, class: "grid gap-2" do |f| %>
+      <%= f.label :status, t(".change_status"), class: "text-xs font-semibold text-mut" %>
+      <%= f.select :status, Ticket::TRANSITIONS.fetch(ticket.status.to_sym).map { [ t("tickets.statuses.#{it}"), it ] }, {}, class: "w-full rounded-md border border-line bg-white px-2.5 py-2 text-base" %>
+      <%= f.submit t(".save_status"), class: "w-full min-h-10 rounded-md border border-ink px-3.5 py-2 text-sm font-semibold hover:bg-status-open-bg cursor-pointer" %>
+    <% end %>
+  <% end %>
+</aside>

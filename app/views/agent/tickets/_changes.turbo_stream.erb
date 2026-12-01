@@ -1,0 +1,3 @@
+<%= turbo_stream.replace "ticket_header", partial: "agent/tickets/ticket_header", locals: { ticket: ticket } %>
+<%= turbo_stream.replace "ticket_sidebar", partial: "agent/tickets/sidebar", locals: { ticket: ticket } %>
+<%= turbo_stream.append "toasts", ToastComponent.new(message: message, kind: "notice") %>

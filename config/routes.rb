@@ -10,7 +10,10 @@ Rails.application.routes.draw do
   end
 
   namespace :agent do
-    resources :tickets, only: :index
+    resources :tickets, only: %i[index show] do
+      resource :assignment, only: :create
+      resource :status, only: :update
+    end
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

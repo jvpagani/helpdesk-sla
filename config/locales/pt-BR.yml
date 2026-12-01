@@ -96,3 +96,23 @@ pt-BR:
     create:
       notice: Comentário enviado.
       alert: Escreva um comentário antes de enviar.
+  agent:
+    tickets:
+      show:
+        back: "← Fila"
+        conversation: Conversa
+      sidebar:
+        customer: Cliente
+        agent: Responsável
+        unassigned: Ninguém assumiu ainda
+        assign: Assumir
+        sla_due: Prazo do SLA
+        change_status: Mudar status
+        save_status: Salvar status
+    assignments:
+      create:
+        notice: Você assumiu o ticket.
+    statuses:
+      update:
+        notice: "Status alterado para %{status}."
+        alert: "O status não pode mudar de %{from} para %{to}."
