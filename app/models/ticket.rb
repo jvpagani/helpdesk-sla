@@ -11,6 +11,7 @@ class Ticket < ApplicationRecord
 
   belongs_to :customer, class_name: "User"
   belongs_to :agent, class_name: "User", optional: true
+  has_many :comments, dependent: :destroy
 
   enum :status, { open: "open", in_progress: "in_progress", waiting_customer: "waiting_customer", resolved: "resolved" }, default: :open, validate: true
   enum :priority, { urgent: "urgent", high: "high", medium: "medium", low: "low" }, validate: true
@@ -20,6 +21,7 @@ class Ticket < ApplicationRecord
 
   scope :active, -> { where.not(status: :resolved) }
   scope :sla_breached, -> { active.where(sla_due_at: ...Time.current) }
+  scope :visible_to, ->(user) { user.agent? ? all : where(customer: user) }
 
   before_create :set_sla_due_at
   before_save :track_resolved_at, if: :status_changed?

@@ -1,6 +1,10 @@
 Rails.application.routes.draw do
   devise_for :users
 
+  resources :tickets, only: [] do
+    resources :comments, only: :create
+  end
+
   namespace :customer do
     resources :tickets, only: :index
   end
