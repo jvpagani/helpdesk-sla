@@ -1,6 +1,14 @@
 class Ticket < ApplicationRecord
   SLA_HOURS = { urgent: 4, high: 8, medium: 24, low: 72 }.freeze
 
+  # open só vai para in_progress, ou seja, um ticket só sai de Aberto quando alguém assume.
+  TRANSITIONS = {
+    open: %i[in_progress],
+    in_progress: %i[waiting_customer resolved],
+    waiting_customer: %i[in_progress resolved],
+    resolved: %i[in_progress]
+  }.freeze
+
   belongs_to :customer, class_name: "User"
   belongs_to :agent, class_name: "User", optional: true
 
@@ -8,11 +16,13 @@ class Ticket < ApplicationRecord
   enum :priority, { urgent: "urgent", high: "high", medium: "medium", low: "low" }, validate: true
 
   validates :title, :description, presence: true
+  validate :status_transition_allowed, on: :update, if: :status_changed?
 
   scope :active, -> { where.not(status: :resolved) }
   scope :sla_breached, -> { active.where(sla_due_at: ...Time.current) }
 
   before_create :set_sla_due_at
+  before_save :track_resolved_at, if: :status_changed?
 
   # Resolvido: compara a data em que resolveu com o prazo, e a hora atual deixa de importar.
   # Ativo: depois do prazo estoura; nos últimos 25% da janela (25% incluído) fica em risco.
@@ -28,7 +38,20 @@ class Ticket < ApplicationRecord
     end
   end
 
+  def assign!(agent)
+    update!(agent: agent, status: :in_progress)
+  end
+
   private
+    def status_transition_allowed
+      from, to = status_change
+      errors.add(:status, :invalid) unless TRANSITIONS.fetch(from.to_sym).include?(to.to_sym)
+    end
+
+    def track_resolved_at
+      self.resolved_at = resolved? ? Time.current : nil
+    end
+
     def sla_window
       SLA_HOURS.fetch(priority.to_sym).hours
     end

@@ -22,13 +22,13 @@ class TicketTest < ActiveSupport::TestCase
   end
 
   test "sla is met when resolved by the due time" do
-    @urgent.update!(status: :resolved, resolved_at: @opened_at + 4.hours)
+    @urgent.update_columns(status: "resolved", resolved_at: @opened_at + 4.hours)
 
     travel_to(@opened_at + 2.days) { assert_equal :met, @urgent.sla_state }
   end
 
   test "sla is missed when resolved after the due time" do
-    @urgent.update!(status: :resolved, resolved_at: @opened_at + 5.hours)
+    @urgent.update_columns(status: "resolved", resolved_at: @opened_at + 5.hours)
 
     travel_to(@opened_at + 2.days) { assert_equal :missed, @urgent.sla_state }
   end
