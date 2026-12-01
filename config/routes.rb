@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   devise_for :users
 
+  get "styleguide", to: "styleguides#show"
+
   resources :sla_badges, only: :index
 
   resources :tickets, only: [] do

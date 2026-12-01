@@ -1,0 +1,53 @@
+<% content_for :title, t(".title") %>
+
+<div class="mx-auto grid max-w-4xl gap-8">
+  <h1 class="font-display text-4xl font-bold"><%= t(".title") %></h1>
+
+  <section>
+    <h2 class="mb-3 font-display text-lg font-bold"><%= t(".status") %></h2>
+    <div class="flex flex-wrap gap-2">
+      <% Ticket.statuses.each_key do |status| %>
+        <%= render StatusBadgeComponent.new(status: status) %>
+      <% end %>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="mb-3 font-display text-lg font-bold"><%= t(".priority") %></h2>
+    <div class="flex flex-wrap gap-4">
+      <% Ticket.priorities.each_key do |priority| %>
+        <%= render PriorityIndicatorComponent.new(priority: priority) %>
+      <% end %>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="mb-3 font-display text-lg font-bold"><%= t(".sla") %></h2>
+    <div class="flex flex-wrap gap-2">
+      <% @sla_tickets.each_value do |ticket| %>
+        <%= render SlaBadgeComponent.new(ticket: ticket) %>
+      <% end %>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="mb-3 font-display text-lg font-bold"><%= t(".avatar") %></h2>
+    <%= render AvatarComponent.new(user: @user) %>
+  </section>
+
+  <section>
+    <h2 class="mb-3 font-display text-lg font-bold"><%= t(".empty_state") %></h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <%= render EmptyStateComponent.new(title: t(".empty_title"), message: t(".empty_message"), link_text: t(".empty_link"), link_path: "#") %>
+      <%= render EmptyStateComponent.new(title: t(".empty_title"), message: t(".empty_message")) %>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="mb-3 font-display text-lg font-bold"><%= t(".toast") %></h2>
+    <div class="grid gap-2">
+      <%= render ToastComponent.new(message: t(".toast_notice"), delay: nil) %>
+      <%= render ToastComponent.new(message: t(".toast_alert"), kind: "alert", delay: nil) %>
+    </div>
+  </section>
+</div>

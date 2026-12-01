@@ -24,6 +24,7 @@ module HelpdeskSla
     # config.eager_load_paths << Rails.root.join("extras")
     config.time_zone = "Brasilia"
     config.x.demo_accounts = false
+    config.x.styleguide = false
     config.i18n.default_locale = :"pt-BR"
     config.i18n.available_locales = [ :"pt-BR" ]
   end

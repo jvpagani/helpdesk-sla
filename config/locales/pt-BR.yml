@@ -147,3 +147,17 @@ pt-BR:
       customer: Customer
   demo_accounts:
     title: Entrar com uma conta demo
+  styleguides:
+    show:
+      title: Styleguide
+      status: Status
+      priority: Prioridade
+      sla: SLA
+      avatar: Avatar
+      empty_state: Estado vazio
+      empty_title: Nenhum ticket ativo
+      empty_message: Os tickets aparecem aqui.
+      empty_link: Abrir ticket
+      toast: Toast
+      toast_notice: Comentário enviado.
+      toast_alert: O status não pode mudar de Em atendimento para Aberto.
