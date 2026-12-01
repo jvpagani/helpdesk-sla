@@ -44,6 +44,14 @@ class Ticket < ApplicationRecord
     update!(agent: agent, status: :in_progress)
   end
 
+  def move_to(new_status, agent:)
+    if open? && new_status.to_s == "in_progress"
+      update(agent: agent, status: :in_progress)
+    else
+      update(status: new_status)
+    end
+  end
+
   def sla_label
     case sla_state
     when :met, :missed then I18n.t("tickets.sla.#{sla_state}")

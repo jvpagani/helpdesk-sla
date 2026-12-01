@@ -23,9 +23,9 @@
     <%= f.submit t(".filters.submit"), name: nil, class: "min-h-10 rounded-md bg-ink px-3.5 py-2 font-semibold text-white hover:opacity-90 cursor-pointer" %>
   <% end %>
 
-  <div class="-mx-4 mt-5 flex snap-x gap-4 overflow-x-auto px-4 pb-4 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
+  <div data-controller="kanban" class="-mx-4 mt-5 flex snap-x gap-4 overflow-x-auto px-4 pb-4 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
     <% @columns.each do |status, tickets| %>
-      <section data-column="<%= status %>" class="w-72 shrink-0 snap-start rounded-lg bg-status-open-bg/40 p-3 lg:w-auto">
+      <section data-column="<%= status %>" data-kanban-target="column" data-action="dragover->kanban#over drop->kanban#drop" class="w-72 shrink-0 snap-start rounded-lg bg-status-open-bg/40 p-3 transition lg:w-auto">
         <h2 class="mb-3 flex items-center justify-between">
           <%= render StatusBadgeComponent.new(status: status) %>
           <span class="text-xs text-mut"><%= tickets.size %></span>
