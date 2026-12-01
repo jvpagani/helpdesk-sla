@@ -59,4 +59,26 @@ class TicketTransitionsTest < ActiveSupport::TestCase
     assert_equal @agent, @open_ticket.agent
     assert @open_ticket.in_progress?
   end
+
+  test "moving an open ticket to in progress takes it" do
+    assert @open_ticket.move_to("in_progress", agent: @agent)
+
+    @open_ticket.reload
+    assert @open_ticket.in_progress?
+    assert_equal @agent, @open_ticket.agent
+  end
+
+  test "moving to an allowed status changes only the status" do
+    assert @ticket.move_to("waiting_customer", agent: users(:other_agent))
+
+    @ticket.reload
+    assert @ticket.waiting_customer?
+    assert_equal @agent, @ticket.agent
+  end
+
+  test "moving to a status that is not allowed is refused" do
+    assert_not @ticket.move_to("open", agent: @agent)
+
+    assert @ticket.reload.in_progress?
+  end
 end
