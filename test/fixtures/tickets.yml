@@ -1,0 +1,26 @@
+breached:
+  title: App não sincroniza pedidos offline
+  description: Os pedidos feitos sem internet não sobem quando a conexão volta.
+  status: open
+  priority: high
+  sla_due_at: <%= 1.hour.ago %>
+  customer: customer
+
+on_track:
+  title: Alterar endereço de entrega do pedido
+  description: Quero alterar a entrega do pedido 90133, que ainda não foi despachado.
+  status: in_progress
+  priority: medium
+  sla_due_at: <%= 20.hours.from_now %>
+  customer: customer
+  agent: agent
+
+resolved_late:
+  title: Site fora do ar no domingo
+  description: O site ficou fora do ar no domingo de manhã.
+  status: resolved
+  priority: urgent
+  sla_due_at: <%= 2.days.ago %>
+  resolved_at: <%= 1.day.ago %>
+  customer: customer
+  agent: agent
