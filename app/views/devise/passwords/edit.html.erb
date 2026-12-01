@@ -4,10 +4,10 @@
     <%= f.full_error :reset_password_token, class: "mb-3 block text-[13px] text-alarm" %>
     <%= f.input :password, label: t(".password"), input_html: { autofocus: true, autocomplete: "new-password" } %>
     <%= f.input :password_confirmation, input_html: { autocomplete: "new-password" } %>
-    <%= f.button :submit, t(".submit") %>
+    <%= render ButtonComponent.new(t(".submit"), type: :submit, block: true) %>
   <% end %>
 
   <div class="mt-4">
-    <%= link_to t(".sign_in"), new_session_path(resource_name), class: "text-sm font-medium text-link underline-offset-4 hover:underline" %>
+    <%= render ButtonComponent.new(t(".sign_in"), href: new_session_path(resource_name), variant: :link) %>
   </div>
 <% end %>

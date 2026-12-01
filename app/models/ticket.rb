@@ -24,12 +24,25 @@ class Ticket < ApplicationRecord
   scope :active, -> { where.not(status: :resolved) }
   scope :sla_breached, -> { active.where(sla_due_at: ...Time.current) }
   scope :visible_to, ->(user) { user.agent? ? all : where(customer: user) }
+  scope :in_tab, ->(tab) { (tab == "resolved" ? resolved : active).order(:sla_due_at) }
 
   before_create :set_sla_due_at
   before_save :track_resolved_at, if: :status_changed?
 
   def self.sla_due_at_for(priority, from: Time.current)
     from + SLA_HOURS.fetch(priority.to_sym).hours
+  end
+
+  def self.human_status(status)
+    I18n.t("tickets.statuses.#{status}", default: status.to_s)
+  end
+
+  def self.human_priority(priority)
+    I18n.t("tickets.priorities.#{priority}")
+  end
+
+  def next_statuses
+    TRANSITIONS.fetch(status.to_sym).map(&:to_s)
   end
 
   # Resolvido: compara a data em que resolveu com o prazo, e a hora atual deixa de importar.

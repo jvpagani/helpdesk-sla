@@ -1,3 +1,3 @@
 <%= turbo_frame_tag "column_#{status}_page_#{page}", src: agent_column_path(status, page: page, **filters), loading: :lazy, class: "grid gap-2" do %>
-  <%= link_to t("agent.tickets.load_more"), agent_column_path(status, page: page, **filters), class: "rounded-md px-3 py-2 text-center text-sm font-medium text-link hover:underline" %>
+  <%= render ButtonComponent.new(t("agent.tickets.load_more"), href: agent_column_path(status, page: page, **filters), variant: :link) %>
 <% end %>

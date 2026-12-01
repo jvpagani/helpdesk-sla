@@ -4,11 +4,11 @@
     <%= f.input :email, input_html: { autocomplete: "email" } %>
     <%= f.input :password, input_html: { autocomplete: "new-password" } %>
     <%= f.input :password_confirmation, input_html: { autocomplete: "new-password" } %>
-    <%= f.button :submit, t(".submit") %>
+    <%= render ButtonComponent.new(t(".submit"), type: :submit, block: true) %>
   <% end %>
 
   <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
     <span class="text-[13px] text-mut"><%= t(".customer_only") %></span>
-    <%= link_to t(".sign_in"), new_session_path(resource_name), class: "text-sm font-medium text-link underline-offset-4 hover:underline" %>
+    <%= render ButtonComponent.new(t(".sign_in"), href: new_session_path(resource_name), variant: :link) %>
   </div>
 <% end %>

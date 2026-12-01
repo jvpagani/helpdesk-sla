@@ -1,7 +1,7 @@
 <div class="mx-auto max-w-4xl">
   <div class="flex flex-wrap items-center justify-between gap-3">
     <h1 class="font-display text-4xl font-bold"><%= t(".title") %></h1>
-    <%= link_to t(".new_ticket"), new_customer_ticket_path, class: "inline-flex min-h-10 items-center rounded-md bg-ink px-3.5 py-2 text-sm font-semibold text-white hover:opacity-90" %>
+    <%= render ButtonComponent.new(t(".new_ticket"), href: new_customer_ticket_path) %>
   </div>
 
   <nav aria-label="<%= t(".tabs.label") %>" class="mt-4 flex gap-4 border-b border-line text-sm">

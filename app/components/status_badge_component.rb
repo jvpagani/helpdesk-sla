@@ -11,7 +11,7 @@ class StatusBadgeComponent < ViewComponent::Base
   end
 
   def label
-    t("tickets.statuses.#{@status}")
+    Ticket.human_status(@status)
   end
 
   def color

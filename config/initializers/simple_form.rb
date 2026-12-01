@@ -14,5 +14,4 @@ SimpleForm.setup do |config|
   config.default_wrapper = :default
   config.browser_validations = false
   config.label_text = ->(label, _required, _explicit_label) { label }
-  config.button_class = "w-full min-h-10 rounded-md bg-ink px-3.5 py-2 text-sm font-semibold text-white hover:opacity-90 cursor-pointer"
 end

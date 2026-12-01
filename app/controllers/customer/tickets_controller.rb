@@ -5,7 +5,7 @@ class Customer::TicketsController < Customer::BaseController
 
   def index
     @tab = current_tab
-    @tickets = (@tab == "resolved" ? visible_tickets.resolved : visible_tickets.active).order(:sla_due_at)
+    @tickets = visible_tickets.in_tab(@tab)
   end
 
   def show
