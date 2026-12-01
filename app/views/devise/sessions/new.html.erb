@@ -1,0 +1,14 @@
+<div class="max-w-[400px] mx-auto my-4">
+  <h2 class="font-display text-[30px] font-bold tracking-tight mb-4">Entrar</h2>
+
+  <%= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+    <%= f.input :email, input_html: { autofocus: true, autocomplete: "email" } %>
+    <%= f.input :password, input_html: { autocomplete: "current-password" } %>
+    <%= f.button :submit, "Entrar" %>
+  <% end %>
+
+  <div class="flex flex-wrap justify-between gap-2 mt-3 text-sm">
+    <%= link_to "Criar conta", new_registration_path(resource_name), class: "text-link underline" %>
+    <%= link_to "Esqueci minha senha", new_password_path(resource_name), class: "text-link underline" %>
+  </div>
+</div>
