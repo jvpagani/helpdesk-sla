@@ -11,7 +11,7 @@ class PriorityIndicatorComponent < ViewComponent::Base
   end
 
   def label
-    t("tickets.priorities.#{@priority}")
+    Ticket.human_priority(@priority)
   end
 
   def color

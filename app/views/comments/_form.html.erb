@@ -1,4 +1,4 @@
 <%= simple_form_for [ ticket, comment ], html: { id: "comment_form", data: { turbo_permanent: true } } do |f| %>
   <%= render "comments/body_field", f: f %>
-  <%= f.button :submit, t(".submit") %>
+  <%= render ButtonComponent.new(t(".submit"), type: :submit, block: true) %>
 <% end %>

@@ -2,9 +2,11 @@
   <p class="mb-2 text-[13px] font-semibold text-mut"><%= t("demo_accounts.title") %></p>
   <div class="grid gap-2">
     <% @users.each do |user| %>
-      <%= button_to user_session_path, params: { user: { email: user.email, password: PASSWORD } }, class: "flex w-full items-center justify-between rounded-md border border-line px-3 py-2 text-left text-sm hover:bg-status-open-bg cursor-pointer" do %>
-        <span class="font-medium"><%= user.name %></span>
-        <span class="text-xs text-mut"><%= role(user) %></span>
+      <%= render ButtonComponent.new(href: user_session_path, method: :post, params: { user: { email: user.email, password: PASSWORD } }, variant: :secondary, block: true) do %>
+        <span class="flex w-full items-center justify-between">
+          <span class="font-medium"><%= user.name %></span>
+          <span class="text-xs font-normal text-mut"><%= role(user) %></span>
+        </span>
       <% end %>
     <% end %>
   </div>

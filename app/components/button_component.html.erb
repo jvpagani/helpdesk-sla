@@ -1,0 +1,14 @@
+<% inner = capture do %>
+  <% if back? %>
+    <svg aria-hidden="true" class="size-4 transition-transform duration-150 group-hover:-translate-x-0.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z" clip-rule="evenodd"/></svg><span><%= text %></span>
+  <% else %>
+    <%= text %>
+  <% end %>
+<% end %>
+<% if @href && @method %>
+  <%= button_to @href, method: @method, params: @params, class: classes, form: { class: ("w-full" if @block) }, **html do %><%= inner %><% end %>
+<% elsif @href %>
+  <%= link_to @href, class: classes, **html do %><%= inner %><% end %>
+<% else %>
+  <%= tag.button type: @type, class: classes, **html do %><%= inner %><% end %>
+<% end %>

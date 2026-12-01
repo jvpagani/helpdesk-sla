@@ -9,19 +9,19 @@
     <%= hidden_field_tag :agent, "me", id: nil if @mine %>
     <div class="grid gap-1">
       <%= f.label :status, t(".filters.status"), class: "text-[13px] font-semibold" %>
-      <%= f.select :status, Ticket.statuses.keys.map { [ t("tickets.statuses.#{it}"), it ] },
+      <%= f.select :status, Ticket.statuses.keys.map { [ Ticket.human_status(it), it ] },
             { include_blank: t(".filters.all_statuses"), selected: @filters[:status] }, class: "rounded-md border border-line bg-white px-2.5 py-2" %>
     </div>
     <div class="grid gap-1">
       <%= f.label :priority, t(".filters.priority"), class: "text-[13px] font-semibold" %>
-      <%= f.select :priority, Ticket.priorities.keys.map { [ t("tickets.priorities.#{it}"), it ] },
+      <%= f.select :priority, Ticket.priorities.keys.map { [ Ticket.human_priority(it), it ] },
             { include_blank: t(".filters.all_priorities"), selected: @filters[:priority] }, class: "rounded-md border border-line bg-white px-2.5 py-2" %>
     </div>
     <label class="flex min-h-10 items-center gap-2">
       <%= f.check_box :breached, { checked: @filters[:breached] == "1" }, "1", nil %>
       <%= t(".filters.breached") %>
     </label>
-    <%= f.submit t(".filters.submit"), name: nil, class: "min-h-10 rounded-md bg-ink px-3.5 py-2 font-semibold text-white hover:opacity-90 cursor-pointer" %>
+    <%= render ButtonComponent.new(t(".filters.submit"), type: :submit) %>
   <% end %>
 
   <div data-controller="kanban" class="-mx-4 mt-5 flex snap-x gap-4 overflow-x-auto px-4 pb-4 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">

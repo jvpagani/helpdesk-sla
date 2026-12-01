@@ -2,6 +2,6 @@
   <p class="font-display text-lg font-bold"><%= @title %></p>
   <p class="mt-1 text-sm text-mut"><%= @message %></p>
   <% if @link_text %>
-    <%= link_to @link_text, @link_path, class: "mt-4 inline-flex min-h-10 items-center rounded-md bg-ink px-3.5 py-2 text-sm font-semibold text-white hover:opacity-90" %>
+    <div class="mt-4"><%= render ButtonComponent.new(@link_text, href: @link_path) %></div>
   <% end %>
 </div>

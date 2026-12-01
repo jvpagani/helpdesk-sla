@@ -2,21 +2,12 @@
 <%= turbo_stream_from @ticket %>
 
 <div class="mx-auto max-w-5xl">
-  <%= link_to t(".back"), agent_tickets_path, class: "text-sm text-link underline" %>
+  <%= render ButtonComponent.new(t(".back"), href: agent_tickets_path, variant: :back) %>
 
   <div class="mt-3 grid gap-6 lg:grid-cols-[1fr_280px]">
     <div class="min-w-0">
-      <%= render "agent/tickets/ticket_header", ticket: @ticket %>
-
-      <section class="mt-5">
-        <h2 class="font-display text-lg font-bold"><%= t(".conversation") %></h2>
-        <div id="comments" class="mt-3 grid gap-4">
-          <%= render partial: "comments/comment", collection: @comments, as: :comment %>
-        </div>
-        <div class="mt-5">
-          <%= render "comments/form", ticket: @ticket, comment: Comment.new %>
-        </div>
-      </section>
+      <%= render TicketHeaderComponent.new(ticket: @ticket) %>
+      <%= render "comments/conversation", ticket: @ticket, comments: @comments %>
     </div>
 
     <%= render "agent/tickets/sidebar", ticket: @ticket %>

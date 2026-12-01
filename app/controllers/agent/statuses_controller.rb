@@ -7,7 +7,7 @@ class Agent::StatusesController < Agent::BaseController
     from = @ticket.status
 
     if @ticket.move_to(params[:status], agent: current_user)
-      notice = t(".notice", status: t("tickets.statuses.#{@ticket.status}"))
+      notice = t(".notice", status: Ticket.human_status(@ticket.status))
       respond_to do |format|
         format.turbo_stream do
           if params[:source] == "queue"
@@ -18,7 +18,7 @@ class Agent::StatusesController < Agent::BaseController
         format.html { redirect_to agent_ticket_path(@ticket), notice: notice }
       end
     else
-      message = t(".alert", from: t("tickets.statuses.#{from}"), to: t("tickets.statuses.#{params[:status]}", default: params[:status].to_s))
+      message = t(".alert", from: Ticket.human_status(from), to: Ticket.human_status(params[:status]))
       respond_to do |format|
         format.turbo_stream { render turbo_stream: turbo_stream.append("toasts", ToastComponent.new(message: message, kind: "alert")), status: :unprocessable_content }
         format.html { redirect_to agent_ticket_path(@ticket), alert: message }

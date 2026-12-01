@@ -16,7 +16,7 @@
       </p>
     <% else %>
       <p class="mt-1 text-mut"><%= t(".unassigned") %></p>
-      <%= button_to t(".assign"), agent_ticket_assignment_path(ticket), class: "mt-2 w-full min-h-10 rounded-md bg-ink px-3.5 py-2 text-sm font-semibold text-white hover:opacity-90 cursor-pointer" %>
+      <div class="mt-2"><%= render ButtonComponent.new(t(".assign"), href: agent_ticket_assignment_path(ticket), method: :post, block: true) %></div>
     <% end %>
   </div>
 
@@ -28,8 +28,8 @@
   <% unless ticket.open? %>
     <%= form_with url: agent_ticket_status_path(ticket), method: :patch, class: "grid gap-2" do |f| %>
       <%= f.label :status, t(".change_status"), class: "text-xs font-semibold text-mut" %>
-      <%= f.select :status, Ticket::TRANSITIONS.fetch(ticket.status.to_sym).map { [ t("tickets.statuses.#{it}"), it ] }, {}, class: "w-full rounded-md border border-line bg-white px-2.5 py-2 text-base" %>
-      <%= f.submit t(".save_status"), class: "w-full min-h-10 rounded-md border border-ink px-3.5 py-2 text-sm font-semibold hover:bg-status-open-bg cursor-pointer" %>
+      <%= f.select :status, ticket.next_statuses.map { [ Ticket.human_status(it), it ] }, {}, class: "w-full rounded-md border border-line bg-white px-2.5 py-2 text-base" %>
+      <%= render ButtonComponent.new(t(".save_status"), type: :submit, variant: :secondary, block: true) %>
     <% end %>
   <% end %>
 </aside>

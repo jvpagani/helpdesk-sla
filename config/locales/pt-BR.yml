@@ -95,18 +95,19 @@ pt-BR:
       ticket:
         time_ago: "há %{time}"
       show:
-        back: "← Meus tickets"
-        conversation: Conversa
+        back: Meus tickets
         reopen: Reabrir ticket
       new:
         title: Abrir ticket
-        back: "← Meus tickets"
+        back: Meus tickets
         sla_hours: "SLA de %{hours}h"
         sla_preview: "Prazo de resposta: %{time}"
         submit: Abrir ticket
       create:
         notice: Ticket aberto.
   comments:
+    conversation:
+      title: Conversa
     comment:
       agent: "· Atendente"
       time_ago: "· há %{time}"
@@ -140,8 +141,7 @@ pt-BR:
           breached: SLA vencido
           submit: Filtrar
       show:
-        back: "← Fila"
-        conversation: Conversa
+        back: Fila
       sidebar:
         customer: Cliente
         agent: Responsável
