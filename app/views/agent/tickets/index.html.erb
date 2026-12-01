@@ -1,1 +1,39 @@
-<h1 class="font-bold text-4xl">Fila</h1>
+<% content_for :title, t(".title") %>
+<% turbo_exempts_page_from_cache %>
+
+<div class="mx-auto max-w-7xl">
+  <h1 class="font-bold text-4xl"><%= t(".title") %></h1>
+
+  <%= form_with url: agent_tickets_path, method: :get,
+        class: "mt-4 flex flex-wrap items-end gap-3 text-sm" do |f| %>
+    <div class="grid gap-1">
+      <%= f.label :status, t(".filters.status"), class: "text-[13px] font-semibold" %>
+      <%= f.select :status, Ticket.statuses.keys.map { [ t("tickets.statuses.#{it}"), it ] },
+            { include_blank: t(".filters.all_statuses"), selected: @filters[:status] }, class: "rounded-md border border-line bg-white px-2.5 py-2" %>
+    </div>
+    <div class="grid gap-1">
+      <%= f.label :priority, t(".filters.priority"), class: "text-[13px] font-semibold" %>
+      <%= f.select :priority, Ticket.priorities.keys.map { [ t("tickets.priorities.#{it}"), it ] },
+            { include_blank: t(".filters.all_priorities"), selected: @filters[:priority] }, class: "rounded-md border border-line bg-white px-2.5 py-2" %>
+    </div>
+    <label class="flex min-h-10 items-center gap-2">
+      <%= f.check_box :breached, { checked: @filters[:breached] == "1" }, "1", nil %>
+      <%= t(".filters.breached") %>
+    </label>
+    <%= f.submit t(".filters.submit"), name: nil, class: "min-h-10 rounded-md bg-ink px-3.5 py-2 font-semibold text-white hover:opacity-90 cursor-pointer" %>
+  <% end %>
+
+  <div class="-mx-4 mt-5 flex snap-x gap-4 overflow-x-auto px-4 pb-4 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
+    <% @columns.each do |status, tickets| %>
+      <section data-column="<%= status %>" class="w-72 shrink-0 snap-start rounded-lg bg-status-open-bg/40 p-3 lg:w-auto">
+        <h2 class="mb-3 flex items-center justify-between">
+          <%= render StatusBadgeComponent.new(status: status) %>
+          <span class="text-xs text-mut"><%= tickets.size %></span>
+        </h2>
+        <div class="grid gap-2">
+          <%= render partial: "agent/tickets/card", collection: tickets, as: :ticket %>
+        </div>
+      </section>
+    <% end %>
+  </div>
+</div>

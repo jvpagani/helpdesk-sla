@@ -98,6 +98,15 @@ pt-BR:
       alert: Escreva um comentário antes de enviar.
   agent:
     tickets:
+      index:
+        title: Fila
+        filters:
+          status: Status
+          all_statuses: Todos
+          priority: Prioridade
+          all_priorities: Todas
+          breached: SLA vencido
+          submit: Filtrar
       show:
         back: "← Fila"
         conversation: Conversa
