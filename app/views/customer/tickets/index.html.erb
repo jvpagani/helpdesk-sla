@@ -1,1 +1,24 @@
-<h1 class="font-bold text-4xl">Meus tickets</h1>
+<div class="mx-auto max-w-4xl">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="font-display text-4xl font-bold"><%= t(".title") %></h1>
+    <%= link_to t(".new_ticket"), new_customer_ticket_path, class: "inline-flex min-h-10 items-center rounded-md bg-ink px-3.5 py-2 text-sm font-semibold text-white hover:opacity-90" %>
+  </div>
+
+  <nav aria-label="<%= t(".tabs.label") %>" class="mt-4 flex gap-4 border-b border-line text-sm">
+    <% %w[active resolved].each do |tab| %>
+      <%= link_to t(".tabs.#{tab}"), customer_tickets_path(tab: (tab unless tab == "active")),
+            aria: { current: (@tab == tab ? "page" : nil) },
+            class: "-mb-px border-b-2 px-1 pb-2 font-semibold #{@tab == tab ? "border-ink text-ink" : "border-transparent text-mut hover:text-ink"}" %>
+    <% end %>
+  </nav>
+
+  <% if @tickets.any? %>
+    <ul id="tickets" class="mt-2">
+      <%= render partial: "customer/tickets/ticket", collection: @tickets, as: :ticket %>
+    </ul>
+  <% else %>
+    <div class="mt-4">
+      <%= render EmptyStateComponent.new(title: t(".empty.#{@tab}.title"), message: t(".empty.#{@tab}.message"), link_text: t(".new_ticket"), link_path: new_customer_ticket_path) %>
+    </div>
+  <% end %>
+</div>
