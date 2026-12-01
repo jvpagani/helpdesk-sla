@@ -42,6 +42,7 @@ pt-BR:
       app_name: Helpdesk Sla
     navbar:
       brand: Helpdesk
+      dashboard: Painel
       queue: Fila
       mine: Meus atendimentos
       my_tickets: Meus tickets
@@ -72,6 +73,10 @@ pt-BR:
         submit: Salvar nova senha
         sign_in: Voltar para o login
   customer:
+    reopenings:
+      create:
+        notice: Ticket reaberto. A equipe vai continuar o atendimento.
+        alert: Só tickets resolvidos podem ser reabertos.
     tickets:
       index:
         title: Meus tickets
@@ -92,6 +97,7 @@ pt-BR:
       show:
         back: "← Meus tickets"
         conversation: Conversa
+        reopen: Reabrir ticket
       new:
         title: Abrir ticket
         back: "← Meus tickets"
@@ -112,7 +118,17 @@ pt-BR:
       notice: Comentário enviado.
       alert: Escreva um comentário antes de enviar.
   agent:
+    dashboards:
+      show:
+        title: Painel
+    counters:
+      show:
+        open: Abertos
+        in_progress: Em atendimento
+        waiting_customer: Aguardando cliente
+        breached: SLA estourado
     tickets:
+      load_more: Carregar mais
       index:
         title: Fila
         mine: Meus atendimentos

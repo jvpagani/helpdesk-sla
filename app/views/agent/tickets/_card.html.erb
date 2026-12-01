@@ -1,6 +1,6 @@
 <%= link_to agent_ticket_path(ticket), id: dom_id(ticket), draggable: true,
       data: { breached: (true if ticket.sla_state == :breached), allowed: Ticket::TRANSITIONS.fetch(ticket.status.to_sym).join(" "),
-              status_url: agent_ticket_status_path(ticket), action: "pointerdown->kanban#arm dragstart->kanban#start dragend->kanban#end click->kanban#suppressClick" },
+              status_url: agent_ticket_status_path(ticket), turbo_frame: "_top", action: "pointerdown->kanban#arm dragstart->kanban#start dragend->kanban#end click->kanban#suppressClick" },
       class: "block cursor-grab rounded-lg border bg-white p-3 hover:shadow-sm active:cursor-grabbing #{ticket.sla_state == :breached ? "border-2 border-sla-late" : "border-line"}" do %>
   <p data-ticket-title class="text-sm font-semibold break-words"><%= ticket.title %></p>
   <p class="mt-1 text-xs text-mut break-words"><%= ticket.customer.name %></p>
