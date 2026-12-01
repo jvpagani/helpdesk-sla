@@ -21,7 +21,7 @@ FileUtils.chdir APP_ROOT do
   # end
 
   puts "\n== Preparing database =="
-  system! "ruby bin/rails db:prepare"
+  system! "ruby bin/rails db:create db:prepare"
   system! "ruby bin/rails db:reset" if ARGV.include?("--reset")
 
   puts "\n== Removing old logs and tempfiles =="
