@@ -15,3 +15,9 @@ other_customer:
   email: beatriz@example.com
   encrypted_password: <%= Devise::Encryptor.digest(User, "password") %>
   role: customer
+
+other_agent:
+  name: Carla Nunes
+  email: carla@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password") %>
+  role: agent

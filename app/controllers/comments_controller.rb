@@ -25,6 +25,6 @@ class CommentsController < ApplicationController
     end
 
     def ticket_page
-      current_user.agent? ? root_path : customer_ticket_path(@ticket)
+      current_user.agent? ? agent_ticket_path(@ticket) : customer_ticket_path(@ticket)
     end
 end
