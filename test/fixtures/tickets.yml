@@ -24,3 +24,11 @@ resolved_late:
   resolved_at: <%= 1.day.ago %>
   customer: customer
   agent: agent
+
+other_customer:
+  title: Nota fiscal não chegou por e-mail
+  description: Comprei ontem e a nota fiscal ainda não chegou.
+  status: open
+  priority: low
+  sla_due_at: <%= 3.days.from_now %>
+  customer: other_customer
