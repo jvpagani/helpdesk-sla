@@ -1,4 +1,5 @@
 <% content_for :title, @ticket.title %>
+<%= turbo_stream_from @ticket %>
 
 <div class="mx-auto max-w-3xl">
   <%= link_to t(".back"), customer_tickets_path, class: "text-sm text-link underline" %>

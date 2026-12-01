@@ -1,3 +1,5 @@
 <%= turbo_stream.append "comments", partial: "comments/comment", locals: { comment: @comment } %>
-<%= turbo_stream.replace "comment_form", partial: "comments/form", locals: { ticket: @ticket, comment: Comment.new } %>
+<%= turbo_stream.replace "comment_body_field" do %>
+  <%= simple_fields_for(:comment, Comment.new) { |f| render "comments/body_field", f: f } %>
+<% end %>
 <%= turbo_stream.append "toasts", ToastComponent.new(message: t(".notice"), kind: "notice") %>

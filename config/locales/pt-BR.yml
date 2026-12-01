@@ -102,8 +102,9 @@ pt-BR:
       agent: "· Atendente"
       time_ago: "· há %{time}"
     form:
-      label: Responder
       submit: Enviar comentário
+    body_field:
+      label: Responder
     create:
       notice: Comentário enviado.
       alert: Escreva um comentário antes de enviar.

@@ -69,7 +69,7 @@ class CommentsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_dom "turbo-stream[action=append][target=comments]", text: /Alguma novidade\?/
-    assert_dom "turbo-stream[action=replace][target=comment_form]"
+    assert_dom "turbo-stream[action=replace][target=comment_body_field]"
     assert_dom "turbo-stream[action=append][target=toasts]", text: /Comentário enviado./
   end
 
@@ -79,6 +79,6 @@ class CommentsControllerTest < ActionDispatch::IntegrationTest
     post ticket_comments_path(@ticket), params: { comment: { body: "" } }, as: :turbo_stream
 
     assert_response :unprocessable_content
-    assert_dom "turbo-stream[action=replace][target=comment_form]", text: /não pode ficar em branco/
+    assert_dom "turbo-stream[action=replace][target=comment_body_field]", text: /não pode ficar em branco/
   end
 end

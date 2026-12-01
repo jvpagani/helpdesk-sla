@@ -13,6 +13,8 @@ class Ticket < ApplicationRecord
   belongs_to :agent, class_name: "User", optional: true
   has_many :comments, dependent: :destroy
 
+  broadcasts_refreshes
+
   enum :status, { open: "open", in_progress: "in_progress", waiting_customer: "waiting_customer", resolved: "resolved" }, default: :open, validate: true
   enum :priority, { urgent: "urgent", high: "high", medium: "medium", low: "low" }, validate: true
 
