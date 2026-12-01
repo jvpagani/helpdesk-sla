@@ -6,7 +6,7 @@ Rails.application.routes.draw do
   end
 
   namespace :customer do
-    resources :tickets, only: %i[index show]
+    resources :tickets, only: %i[index show new create]
   end
 
   namespace :agent do

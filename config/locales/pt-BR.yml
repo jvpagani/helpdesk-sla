@@ -13,6 +13,10 @@ pt-BR:
         role: Perfil
       comment:
         body: Comentário
+      ticket:
+        title: Assunto
+        description: Descrição
+        priority: Prioridade
   tickets:
     statuses:
       open: Aberto
@@ -59,6 +63,13 @@ pt-BR:
       show:
         back: "← Meus tickets"
         conversation: Conversa
+      new:
+        title: Abrir ticket
+        back: "← Meus tickets"
+        sla_hours: "SLA de %{hours}h"
+        submit: Abrir ticket
+      create:
+        notice: Ticket aberto.
   comments:
     comment:
       agent: "· Atendente"
