@@ -1,0 +1,4 @@
+<%= simple_form_for [ ticket, comment ], html: { id: "comment_form" } do |f| %>
+  <%= f.input :body, as: :text, label: t(".label"), input_html: { rows: 3 } %>
+  <%= f.button :submit, t(".submit") %>
+<% end %>

@@ -53,4 +53,32 @@ class CommentsControllerTest < ActionDispatch::IntegrationTest
       post ticket_comments_path(@ticket), params: { comment: { body: "" } }
     end
   end
+
+  test "without JS a customer's comment goes back to the ticket" do
+    sign_in @customer
+
+    post ticket_comments_path(@ticket), params: @params
+
+    assert_redirected_to customer_ticket_path(@ticket)
+  end
+
+  test "with Turbo the comment is appended, the form is reset and a toast shows up" do
+    sign_in @customer
+
+    post ticket_comments_path(@ticket), params: @params, as: :turbo_stream
+
+    assert_response :success
+    assert_dom "turbo-stream[action=append][target=comments]", text: /Alguma novidade\?/
+    assert_dom "turbo-stream[action=replace][target=comment_form]"
+    assert_dom "turbo-stream[action=append][target=toasts]", text: /Comentário enviado./
+  end
+
+  test "with Turbo a blank comment shows the error in the form" do
+    sign_in @customer
+
+    post ticket_comments_path(@ticket), params: { comment: { body: "" } }, as: :turbo_stream
+
+    assert_response :unprocessable_content
+    assert_dom "turbo-stream[action=replace][target=comment_form]", text: /não pode ficar em branco/
+  end
 end
