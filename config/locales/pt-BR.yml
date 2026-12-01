@@ -11,3 +11,44 @@ pt-BR:
         password: Senha
         password_confirmation: Confirmação da senha
         role: Perfil
+  tickets:
+    statuses:
+      open: Aberto
+      in_progress: Em atendimento
+      waiting_customer: Aguardando cliente
+      resolved: Resolvido
+    priorities:
+      urgent: Urgente
+      high: Alta
+      medium: Média
+      low: Baixa
+    sla:
+      due: "vence em %{duration}"
+      breached: "estourou há %{duration}"
+      met: resolvido no prazo
+      missed: resolvido fora do prazo
+      duration:
+        days: "%{days}d %{hours}h"
+        hours: "%{hours}h %{minutes}min"
+        minutes: "%{minutes}min"
+  layouts:
+    application:
+      app_name: Helpdesk Sla
+    navbar:
+      brand: Helpdesk
+      queue: Fila
+      my_tickets: Meus tickets
+      sign_out: Sair
+  devise:
+    sessions:
+      new:
+        title: Entrar
+        submit: Entrar
+        sign_up: Criar conta
+        forgot_password: Esqueci minha senha
+    registrations:
+      new:
+        title: Criar conta
+        submit: Criar conta
+        customer_only: Toda conta nova é de customer.
+        sign_in: Já tenho conta

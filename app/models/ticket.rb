@@ -44,7 +44,29 @@ class Ticket < ApplicationRecord
     update!(agent: agent, status: :in_progress)
   end
 
+  def sla_label
+    case sla_state
+    when :met, :missed then I18n.t("tickets.sla.#{sla_state}")
+    when :breached then I18n.t("tickets.sla.breached", duration: sla_duration(Time.current - sla_due_at))
+    else I18n.t("tickets.sla.due", duration: sla_duration(sla_due_at - Time.current))
+    end
+  end
+
   private
+    def sla_duration(seconds)
+      minutes = (seconds / 60).floor
+      days, minutes = minutes.divmod(24 * 60)
+      hours, minutes = minutes.divmod(60)
+
+      if days.positive?
+        I18n.t("tickets.sla.duration.days", days:, hours:)
+      elsif hours.positive?
+        I18n.t("tickets.sla.duration.hours", hours:, minutes:)
+      else
+        I18n.t("tickets.sla.duration.minutes", minutes:)
+      end
+    end
+
     def status_transition_allowed
       from, to = status_change
       errors.add(:status, :invalid) unless TRANSITIONS.fetch(from.to_sym).include?(to.to_sym)

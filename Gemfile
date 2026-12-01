@@ -72,3 +72,5 @@ gem "rails-i18n", "~> 8.1"
 gem "devise", "~> 5.0"
 
 gem "simple_form", "~> 5.4"
+
+gem "view_component", "~> 4.25"
