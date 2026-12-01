@@ -58,6 +58,17 @@ pt-BR:
         submit: Criar conta
         customer_only: Toda conta nova é de customer.
         sign_in: Já tenho conta
+    passwords:
+      new:
+        title: Esqueci minha senha
+        instructions: Informe seu e-mail e enviamos um link para criar uma nova senha.
+        submit: Enviar link
+        sign_in: Voltar para o login
+      edit:
+        title: Criar nova senha
+        password: Nova senha
+        submit: Salvar nova senha
+        sign_in: Voltar para o login
   customer:
     tickets:
       index:

@@ -9,7 +9,7 @@
     <div class="ml-auto flex items-center gap-2 text-sm">
       <%= render AvatarComponent.new(user: current_user) %>
       <span class="hidden sm:inline"><%= current_user.name %></span>
-      <%= button_to t(".sign_out"), destroy_user_session_path, method: :delete, class: "text-link underline cursor-pointer" %>
+      <%= button_to t(".sign_out"), destroy_user_session_path, method: :delete, class: "rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink hover:bg-status-open-bg cursor-pointer" %>
     </div>
   </div>
 </nav>
