@@ -1,0 +1,38 @@
+pt-BR:
+  devise:
+    failure:
+      already_authenticated: "Você já está logado."
+      inactive: "Sua conta ainda não foi ativada."
+      invalid: "%{authentication_keys} ou senha inválidos."
+      not_found_in_database: "%{authentication_keys} ou senha inválidos."
+      timeout: "Sua sessão expirou. Entre novamente para continuar."
+      unauthenticated: "Entre ou crie uma conta para continuar."
+    mailer:
+      reset_password_instructions:
+        subject: "Instruções para redefinir sua senha"
+      email_changed:
+        subject: "E-mail alterado"
+      password_change:
+        subject: "Senha alterada"
+    passwords:
+      no_token: "Esta página só pode ser acessada pelo link do e-mail de redefinição de senha."
+      send_instructions: "Em alguns minutos você vai receber um e-mail com as instruções para redefinir sua senha."
+      send_paranoid_instructions: "Se o seu e-mail estiver cadastrado, você vai receber um link para redefinir sua senha em alguns minutos."
+      updated: "Sua senha foi alterada e você já está logado."
+      updated_not_active: "Sua senha foi alterada."
+    registrations:
+      destroyed: "Sua conta foi cancelada."
+      signed_up: "Conta criada com sucesso."
+      updated: "Sua conta foi atualizada."
+      updated_but_not_signed_in: "Sua conta foi atualizada. Como a senha mudou, entre novamente."
+    sessions:
+      signed_in: "Login feito com sucesso."
+      signed_out: "Você saiu."
+      already_signed_out: "Você saiu."
+  errors:
+    messages:
+      expired: "expirou, peça um novo"
+      not_found: "não encontrado"
+      not_saved:
+        one: "Não foi possível salvar %{resource}: 1 erro"
+        other: "Não foi possível salvar %{resource}: %{count} erros"

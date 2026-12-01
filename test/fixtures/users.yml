@@ -1,0 +1,11 @@
+customer:
+  name: Marina Alves
+  email: marina@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password") %>
+  role: customer
+
+agent:
+  name: Rafael Moura
+  email: rafael@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password") %>
+  role: agent
