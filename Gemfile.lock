@@ -319,6 +319,9 @@ GEM
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
       websocket (~> 1.0)
+    simple_form (5.4.1)
+      actionpack (>= 7.0)
+      activemodel (>= 7.0)
     solid_cable (4.1.0)
       actioncable (>= 7.2)
       activejob (>= 7.2)
@@ -403,6 +406,7 @@ DEPENDENCIES
   rails-i18n (~> 8.1)
   rubocop-rails-omakase
   selenium-webdriver
+  simple_form (~> 5.4)
   solid_cable
   solid_cache
   solid_queue
