@@ -45,6 +45,7 @@ pt-BR:
       queue: Fila
       my_tickets: Meus tickets
       sign_out: Sair
+      menu: Menu do usuário
   devise:
     sessions:
       new:
@@ -94,6 +95,7 @@ pt-BR:
         title: Abrir ticket
         back: "← Meus tickets"
         sla_hours: "SLA de %{hours}h"
+        sla_preview: "Prazo de resposta: %{time}"
         submit: Abrir ticket
       create:
         notice: Ticket aberto.

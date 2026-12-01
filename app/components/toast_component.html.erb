@@ -1,1 +1,1 @@
-<p data-kind="<%= @kind %>" data-controller="toast" data-toast-delay-value="<%= DELAY %>" class="pointer-events-auto w-full max-w-[400px] rounded-lg px-3 py-2.5 text-sm shadow-md transition-opacity duration-200 <%= color %>"><%= @message %></p>
+<p data-kind="<%= @kind %>" data-controller="toast" data-toast-delay-value="<%= DELAY %>" data-action="mouseenter->toast#pause mouseleave->toast#start" class="pointer-events-auto w-full max-w-[400px] rounded-lg px-3 py-2.5 text-sm shadow-md transition-opacity duration-200 <%= color %>"><%= @message %></p>

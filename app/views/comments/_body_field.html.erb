@@ -1,3 +1,3 @@
 <div id="comment_body_field">
-  <%= f.input :body, as: :text, label: t(".label"), input_html: { rows: 3 } %>
+  <%= f.input :body, as: :text, label: t(".label"), input_html: { rows: 3, class: "resize-none overflow-hidden", data: { controller: "composer", action: "input->composer#resize keydown.ctrl+enter->composer#send keydown.meta+enter->composer#send" } } %>
 </div>

@@ -1,0 +1,3 @@
+<% @tickets.each do |ticket| %>
+  <%= turbo_stream.replace dom_id(ticket, :sla), SlaBadgeComponent.new(ticket: ticket) %>
+<% end %>

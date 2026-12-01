@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   devise_for :users
 
+  resources :sla_badges, only: :index
+
   resources :tickets, only: [] do
     resources :comments, only: :create
   end
