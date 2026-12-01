@@ -1,8 +1,13 @@
 require "test_helper"
 
 class HomeControllerTest < ActionDispatch::IntegrationTest
+  def setup
+    @customer = users(:customer)
+    @agent = users(:agent)
+  end
+
   test "sends a customer to their tickets" do
-    sign_in users(:customer)
+    sign_in @customer
 
     get root_path
 
@@ -10,7 +15,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "sends an agent to the queue" do
-    sign_in users(:agent)
+    sign_in @agent
 
     get root_path
 

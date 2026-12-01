@@ -1,6 +1,18 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Inter Tight", "Inter", sans-serif;
+
+  --color-ink: #0d0f11;
+  --color-mut: #4b5560;
+  --color-line: #c2c9d0;
+  --color-link: #1d54c4;
+  --color-alarm: #d21f14;
+  --color-alarm-bg: #fde9e7;
+  --color-ok: #11764a;
+  --color-ok-bg: #e3f5ec;
+
   --color-status-open: #0d0f11;
   --color-status-open-bg: #d5dbe0;
   --color-status-in-progress: #1d54c4;

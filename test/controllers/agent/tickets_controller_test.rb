@@ -1,8 +1,13 @@
 require "test_helper"
 
 class Agent::TicketsControllerTest < ActionDispatch::IntegrationTest
+  def setup
+    @customer = users(:customer)
+    @agent = users(:agent)
+  end
+
   test "a customer is sent back to the root" do
-    sign_in users(:customer)
+    sign_in @customer
 
     get agent_tickets_path
 
@@ -10,7 +15,7 @@ class Agent::TicketsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "an agent sees the queue" do
-    sign_in users(:agent)
+    sign_in @agent
 
     get agent_tickets_path
 
