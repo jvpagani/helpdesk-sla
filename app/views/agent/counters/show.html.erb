@@ -1,0 +1,6 @@
+<%= turbo_frame_tag "counter_#{@kind}", class: "block" do %>
+  <%= link_to agent_tickets_path(@filters), data: { turbo_frame: "_top" }, class: "block h-24 rounded-lg border p-4 hover:shadow-sm #{@kind == "breached" ? "border-sla-late bg-sla-late-bg" : "border-line bg-white"}" do %>
+    <p class="text-sm font-semibold text-mut"><%= t(".#{@kind}") %></p>
+    <p class="mt-1 font-display text-3xl font-bold <%= "text-sla-late" if @kind == "breached" %>"><%= @count %></p>
+  <% end %>
+<% end %>

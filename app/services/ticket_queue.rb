@@ -1,4 +1,5 @@
 class TicketQueue
+  PAGE_SIZE = 20
   RESOLVED_LIMIT = 10
 
   def initialize(tickets, status: nil, priority: nil, breached: nil, agent: nil)
@@ -10,13 +11,30 @@ class TicketQueue
   end
 
   def columns
-    statuses.index_with { |status| column(status) }
+    statuses.index_with { |status| page(status) }
+  end
+
+  def page(status, number = 1)
+    size = page_size(status)
+    ordered(status).offset((number - 1) * size).limit(size)
+  end
+
+  def total(status)
+    filtered.where(status: status).count
+  end
+
+  def next_page(status, number)
+    number + 1 if total(status) > number * page_size(status)
   end
 
   private
-    def column(status)
+    def ordered(status)
       tickets = filtered.where(status: status)
-      status == "resolved" ? tickets.order(resolved_at: :desc).limit(RESOLVED_LIMIT) : tickets.order(:sla_due_at)
+      status == "resolved" ? tickets.order(resolved_at: :desc, id: :desc) : tickets.order(:sla_due_at, :id)
+    end
+
+    def page_size(status)
+      status == "resolved" ? RESOLVED_LIMIT : PAGE_SIZE
     end
 
     def filtered

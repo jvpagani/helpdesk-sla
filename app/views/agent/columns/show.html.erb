@@ -1,0 +1,4 @@
+<%= turbo_frame_tag "column_#{@status}_page_#{@page}", class: "grid gap-2" do %>
+  <%= render partial: "agent/tickets/card", collection: @tickets, as: :ticket %>
+  <%= render "agent/tickets/load_more", status: @status, page: @next_page, filters: @filters if @next_page %>
+<% end %>

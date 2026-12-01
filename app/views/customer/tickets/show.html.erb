@@ -12,6 +12,9 @@
       <%= render SlaBadgeComponent.new(ticket: @ticket) %>
     </div>
     <div class="mt-3 text-sm break-words"><%= simple_format(@ticket.description) %></div>
+    <% if @ticket.resolved? %>
+      <%= button_to t(".reopen"), customer_ticket_reopening_path(@ticket), class: "mt-3 rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink hover:bg-status-open-bg cursor-pointer" %>
+    <% end %>
   </header>
 
   <section class="mt-5">

@@ -10,10 +10,15 @@ Rails.application.routes.draw do
   end
 
   namespace :customer do
-    resources :tickets, only: %i[index show new create]
+    resources :tickets, only: %i[index show new create] do
+      resource :reopening, only: :create
+    end
   end
 
   namespace :agent do
+    root "dashboards#show"
+    resources :counters, only: :show
+    resources :columns, only: :show
     resources :tickets, only: %i[index show] do
       resource :assignment, only: :create
       resource :status, only: :update

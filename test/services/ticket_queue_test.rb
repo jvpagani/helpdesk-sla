@@ -68,4 +68,23 @@ class TicketQueueTest < ActiveSupport::TestCase
 
     assert_equal [ @on_track, @resolved ].sort_by(&:id), columns.values.flat_map(&:to_a).sort_by(&:id)
   end
+
+  test "an active column shows 20 tickets per page and points to the next page" do
+    22.times { |i| Ticket.create!(title: "Aberto #{i}", description: "Aberto.", priority: :low, customer: @customer) }
+    queue = TicketQueue.new(@tickets)
+
+    assert_equal 24, queue.total("open")
+    assert_equal 20, queue.columns["open"].size
+    assert_equal 2, queue.next_page("open", 1)
+    assert_equal 4, queue.page("open", 2).size
+    assert_nil queue.next_page("open", 2)
+  end
+
+  test "the next page continues the sla order" do
+    22.times { |i| Ticket.create!(title: "Aberto #{i}", description: "Aberto.", priority: :low, customer: @customer) }
+    queue = TicketQueue.new(@tickets)
+
+    assert_operator queue.page("open", 1).last.sla_due_at, :<=, queue.page("open", 2).first.sla_due_at
+    assert_empty queue.page("open", 1).to_a & queue.page("open", 2).to_a
+  end
 end

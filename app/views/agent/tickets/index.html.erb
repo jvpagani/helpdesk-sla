@@ -29,10 +29,13 @@
       <section data-column="<%= status %>" data-kanban-target="column" data-action="dragover->kanban#over drop->kanban#drop" class="w-72 shrink-0 snap-start rounded-lg bg-status-open-bg/40 p-3 transition lg:w-auto">
         <h2 class="mb-3 flex items-center justify-between">
           <%= render StatusBadgeComponent.new(status: status) %>
-          <span class="text-xs text-mut"><%= tickets.size %></span>
+          <span class="text-xs text-mut"><%= @queue.total(status) %></span>
         </h2>
         <div class="grid gap-2">
           <%= render partial: "agent/tickets/card", collection: tickets, as: :ticket %>
+          <% if (next_page = @queue.next_page(status, 1)) %>
+            <%= render "agent/tickets/load_more", status: status, page: next_page, filters: @filters.except(:status) %>
+          <% end %>
         </div>
       </section>
     <% end %>
