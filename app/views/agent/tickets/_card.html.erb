@@ -1,0 +1,12 @@
+<%= link_to agent_ticket_path(ticket), id: dom_id(ticket), data: { breached: (true if ticket.sla_state == :breached) },
+      class: "block rounded-lg border bg-white p-3 hover:shadow-sm #{ticket.sla_state == :breached ? "border-2 border-sla-late" : "border-line"}" do %>
+  <p data-ticket-title class="text-sm font-semibold break-words"><%= ticket.title %></p>
+  <p class="mt-1 text-xs text-mut break-words"><%= ticket.customer.name %></p>
+  <div class="mt-2 flex flex-wrap items-center gap-1.5">
+    <%= render PriorityIndicatorComponent.new(priority: ticket.priority) %>
+    <%= render SlaBadgeComponent.new(ticket: ticket) %>
+    <% if ticket.agent %>
+      <span class="ml-auto"><%= render AvatarComponent.new(user: ticket.agent) %></span>
+    <% end %>
+  </div>
+<% end %>
